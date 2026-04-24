@@ -1,0 +1,40 @@
+@LibrayAPI_HostAddress = http://localhost:5242
+
+### Test 1: Add a new book
+POST {{LibrayAPI_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "The Great Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "isbn": "978-0-7432-7356-5",
+  "availableCopies": 5
+}
+
+### Test 2: Register a new member
+POST {{LibrayAPI_HostAddress}}/api/members
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john.doe@example.com"
+}
+
+### Test 3: Borrow a book (use IDs from previous responses)
+POST {{LibrayAPI_HostAddress}}/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "memberId": 1
+}
+
+### Test 4: Get all loans
+GET {{LibrayAPI_HostAddress}}/api/loans
+Accept: application/json
+
+### Test 5: Check audit logs (should show the operations above)
+GET {{LibrayAPI_HostAddress}}/api/auditlogs
+Accept: application/json
+
+###
