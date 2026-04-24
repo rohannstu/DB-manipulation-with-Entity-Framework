@@ -37,4 +37,10 @@ Accept: application/json
 GET {{LibrayAPI_HostAddress}}/api/auditlogs
 Accept: application/json
 
+### Expected Response Formats:
+# POST /api/books → BookDto (no Loans collection)
+# POST /api/members → MemberDto (no Loans collection)
+# POST /api/loans → LoanDto (with book title and member name)
+# GET /api/loans → Array of LoanDto objects
+
 ###

@@ -17,12 +17,21 @@ public class MembersController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Member>> RegisterMember(Member member)
+    public async Task<ActionResult<MemberDto>> RegisterMember(Member member)
     {
         member.IsActive = true; // Set IsActive to true automatically
         _context.Members.Add(member);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(RegisterMember), new { id = member.Id }, member);
+        var memberDto = new MemberDto
+        {
+            Id = member.Id,
+            FullName = member.FullName,
+            Email = member.Email,
+            IsActive = member.IsActive
+        };
+
+        return CreatedAtAction(nameof(RegisterMember), new { id = member.Id }, memberDto);
     }
 }
+

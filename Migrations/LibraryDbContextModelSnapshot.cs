@@ -125,6 +125,7 @@ namespace LibrayAPI.Migrations
                         .HasColumnType("text");
 
                     b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 

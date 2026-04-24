@@ -17,7 +17,7 @@ public class LoansController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Loan>> BorrowBook([FromBody] LoanRequest request)
+    public async Task<ActionResult<LoanDto>> BorrowBook([FromBody] LoanRequest request)
     {
         // Find the book
         var book = await _context.Books.FindAsync(request.BookId);
@@ -54,11 +54,19 @@ public class LoansController : ControllerBase
         _context.Loans.Add(loan);
         await _context.SaveChangesAsync();
 
-        // Load the related data for the response
-        await _context.Entry(loan).Reference(l => l.Book).LoadAsync();
-        await _context.Entry(loan).Reference(l => l.Member).LoadAsync();
+        // Return DTO to avoid JSON cycles
+        var loanDto = new LoanDto
+        {
+            Id = loan.Id,
+            BookId = loan.BookId,
+            MemberId = loan.MemberId,
+            BookTitle = book.Title,
+            MemberName = member.FullName,
+            BorrowedAt = loan.BorrowedAt,
+            DueDate = loan.DueDate
+        };
 
-        return CreatedAtAction(nameof(BorrowBook), new { id = loan.Id }, loan);
+        return CreatedAtAction(nameof(BorrowBook), new { id = loan.Id }, loanDto);
     }
 
     [HttpGet]
@@ -87,15 +95,4 @@ public class LoanRequest
 {
     public int BookId { get; set; }
     public int MemberId { get; set; }
-}
-
-public class LoanDto
-{
-    public int Id { get; set; }
-    public int BookId { get; set; }
-    public int MemberId { get; set; }
-    public string BookTitle { get; set; } = null!;
-    public string MemberName { get; set; } = null!;
-    public DateTime BorrowedAt { get; set; }
-    public DateTime DueDate { get; set; }
 }

@@ -74,6 +74,9 @@ public class LibraryDbContext : DbContext
                 .WithMany(m => m.Loans)
                 .HasForeignKey(l => l.MemberId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // Add query filter to only show loans for active members
+            entity.HasQueryFilter(l => l.Member != null && l.Member.IsActive);
         });
 
         // AuditLog configuration
